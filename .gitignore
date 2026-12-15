@@ -1,0 +1,104 @@
+# =============================================================================
+# Unified Workspace & Unity Project .gitignore
+# Root: D:/GameProject/3D_Project/GameProject3D
+# Tracks: Assets/ (with .meta), Packages/, ProjectSettings/, .agents/,
+#         Contracts/, docs/, ArtSource/, QA_Artifacts/, AGENTS.md
+# =============================================================================
+
+# --- Unity Generated & Local State Directories (Root-Anchored) ---
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/AddressableAssetsData/*/*.bin*
+/[Aa]ssets/StreamingAssets/aa.meta
+/[Aa]ssets/StreamingAssets/aa/*
+
+# --- Machine-Local Workspace MCP Runtime Config (Keep Template Tracked) ---
+/.agents/mcp_config.json
+!/.agents/mcp_config.template.json
+
+# --- Transient / Regenerable Scratch Buffers (Not Committed to Git LFS) ---
+/ArtSource/_Scratch/
+/QA_Artifacts/_Scratch/
+
+# --- Generated IDE & C# Solution/Project Files ---
+.vs/
+.vscode/
+.idea/
+.utmp/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+ExportedObj/
+sysinfo.txt
+crash.dmp
+
+# --- Packaged Binaries ---
+*.apk
+*.aab
+*.app
+*.unitypackage
+
+# --- Blender & DCC Temporary / Auto-Backup Files ---
+*.blend1
+*.blend2
+*.blend3
+*.blend@
+*.kra~
+
+# --- Python / uv / Simulation / Tooling Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.uv-cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node.js Dependencies & Logs ---
+node_modules/
+npm-debug.log*
+
+# --- Secrets, Credentials & Private Keys (Zero Secret Exposure) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+*service-account*.json
+
+# --- OS & Scratch Temporary Files ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.swp
+*~

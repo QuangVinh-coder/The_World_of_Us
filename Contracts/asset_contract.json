@@ -1,0 +1,210 @@
+{
+  "contractId": "antigravity-3d-shared-asset-contract",
+  "contractVersion": "0.1.0",
+  "decisionStatus": "OWNER_APPROVED",
+  "verificationStatus": "UNVERIFIED",
+  "description": "Single Source of Truth technical contract governing 3D geometry, coordinate transforms, pivots, naming, textures, materials, rigs, sockets, provenance licensing, and mandatory visual/quantitative QA across Blender 4.5 LTS, Cloud GenAI staging, 3D QA Inspector, and Unity 6000.0.74f1 URP.",
+  "hardwareAndEngineLocks": {
+    "targetUnityVersion": "6000.0.74f1",
+    "renderPipeline": "UniversalRenderPipeline-17.0.4-RenderGraph",
+    "colorSpace": "Linear",
+    "dccPlatform": "Blender-4.5-LTS",
+    "dedicatedVramLimitMib": 4096,
+    "proposedRuntimeVramCeilingGib": {
+      "value": 3.5,
+      "decisionStatus": "PROPOSAL",
+      "verificationStatus": "UNVERIFIED",
+      "rationale": "Reserves approximately 0.5 GiB headroom below the physical 4096 MiB RTX 3050 Laptop limit for OS/driver allocations and transient render targets."
+    }
+  },
+  "spatialAndCoordinateStandard": {
+    "metersPerUnityUnit": 1.0,
+    "unityRuntimeAxes": {
+      "upAxis": "+Y",
+      "characterForwardAxis": "+Z",
+      "rightAxis": "+X",
+      "handedness": "left-handed"
+    },
+    "blenderToUnityConversionVerification": {
+      "verificationStatus": "UNVERIFIED",
+      "requirement": "Must be empirically verified via round-trip axis, normal, and animation trajectory check in Phase 2A before batch automation."
+    },
+    "requiredAppliedTransform": {
+      "rotationDegrees": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "scaleTolerance": 0.0001,
+      "rationale": "Unapplied non-uniform scales break skinning, physics colliders, socket attachment math, and SDF/VFX emission volumes."
+    }
+  },
+  "categoryPivotAndTopologyRules": {
+    "note": "Validation rules are category-specific; never enforce humanoid rigs, zero non-manifold edges, or all-quad topology indiscriminately across static props or procedural VFX meshes.",
+    "categories": {
+      "character": {
+        "pivotPlacement": "bottom_center_between_feet_at_world_origin",
+        "deformingTopology": "clean_quad_dominant_with_joint_deformation_loops",
+        "maxBoneInfluencesPerVertex": 4,
+        "polycountBudgetStatus": "UNVERIFIED_PENDING_BENCHMARK"
+      },
+      "handheld_equipment": {
+        "pivotPlacement": "primary_grip_socket_origin_aligned_forward_plus_z",
+        "deformingTopology": "clean_low_to_mid_poly_no_degenerate_faces",
+        "polycountBudgetStatus": "UNVERIFIED_PENDING_BENCHMARK"
+      },
+      "architecture_module": {
+        "pivotPlacement": "modular_grid_base_corner_or_hinge_origin",
+        "snapGridAlignmentRequired": true,
+        "polycountBudgetStatus": "UNVERIFIED_PENDING_BENCHMARK"
+      },
+      "environment_and_prop": {
+        "pivotPlacement": "base_ground_contact_center",
+        "polycountBudgetStatus": "UNVERIFIED_PENDING_BENCHMARK"
+      },
+      "vfx_mesh": {
+        "pivotPlacement": "emission_or_trajectory_origin",
+        "allowOpenNonManifoldEdges": true,
+        "requireCleanUvFlowDirection": true,
+        "polycountBudgetStatus": "UNVERIFIED_PENDING_BENCHMARK"
+      }
+    },
+    "universalGeometryChecks": {
+      "zeroAreaFaceEpsilon": 1e-07,
+      "requireConsistentOutwardNormals": true,
+      "requireValidFiniteBoundingBox": true
+    }
+  },
+  "namingConventions": {
+    "language": "English-100-Percent",
+    "forbidCustomAbbreviations": true,
+    "assetPrefixes": {
+      "character": "Character_",
+      "architecture": "Architecture_",
+      "environment": "Environment_",
+      "equipment": "Equipment_",
+      "prop": "Prop_",
+      "effectMesh": "EffectMesh_",
+      "material": "Material_",
+      "texture": "Texture_",
+      "animation": "Animation_"
+    },
+    "lodSuffixes": ["_LOD0", "_LOD1", "_LOD2"],
+    "textureChannelSuffixes": {
+      "baseColor": "_BaseColor",
+      "normalOpenGl": "_Normal",
+      "emission": "_Emission",
+      "packedMask": "_PackedMask",
+      "ambientOcclusion": "_AmbientOcclusion",
+      "roughness": "_Roughness",
+      "flowmap": "_Flowmap",
+      "effectMask": "_EffectMask"
+    }
+  },
+  "textureAndMaterialPolicy": {
+    "maxLocalWorkingResolution": 2048,
+    "preferredSecondaryResolution": [512, 1024],
+    "requirePowerOfTwo": true,
+    "normalMapConvention": "OpenGL_PlusY",
+    "requirePostImportNormalOrientationCheck": true,
+    "colorSpaceClassification": {
+      "sRGB_ColorTextures": ["_BaseColor", "_Emission"],
+      "Linear_DataTextures": [
+        "_Normal",
+        "_PackedMask",
+        "_AmbientOcclusion",
+        "_Roughness",
+        "_Flowmap",
+        "_EffectMask"
+      ]
+    },
+    "customPackedMaskConvention": {
+      "red": "Metallic",
+      "green": "AmbientOcclusion",
+      "blue": "DetailOrMask",
+      "alpha": "Smoothness",
+      "usageCondition": "Permitted only when bound to a verified URP shader explicitly sampling these four channels; never assume default URP Lit matches HDRP MaskMap."
+    }
+  },
+  "socketsAndTrajectoryContract": {
+    "note": "Attach only sockets required by the specific asset's gameplay or VFX role.",
+    "referenceSocketNames": [
+      "Socket_WeaponTip",
+      "Socket_WeaponBase",
+      "Socket_Muzzle",
+      "Socket_ImpactCenter",
+      "Socket_Chest",
+      "Socket_Feet"
+    ],
+    "weaponTipTrajectorySchema": {
+      "fileNamePattern": "weapon_tip_trajectory.json",
+      "requiredFields": [
+        "assetId",
+        "animationClipName",
+        "animationRevision",
+        "coordinateSpace",
+        "samplingRateHz",
+        "combatWindows",
+        "tipSamples",
+        "baseSamples"
+      ],
+      "tolerancePolicyStatus": "UNVERIFIED_PENDING_PROTOTYPE"
+    }
+  },
+  "exportFormats": {
+    "supportedRuntimeExchangeFormats": [".fbx", ".glb"],
+    "requireSidecarMetadataJson": true
+  },
+  "lifecycleProvenanceAndAiQuarantine": {
+    "stages": [
+      "Concept",
+      "Source",
+      "Processing",
+      "Technical_QA",
+      "Unity_Integration",
+      "Visual_And_Performance_QA",
+      "Owner_Approval",
+      "Production_Ready"
+    ],
+    "directorySeparation": {
+      "sourceAndIntermediate": "ArtSource/",
+      "qaEvidence": "QA_Artifacts/",
+      "runtimeProduction": "Assets/"
+    },
+    "cloudGenAiPolicy": {
+      "rawCloudMeshAllowedInProduction": false,
+      "forbidCopyrightedIpNamesOrAssetsInPrompts": true,
+      "requireBaseColorDelightingCheck": true,
+      "requireOwnerBudgetApprovalBeforePaidApiCall": true
+    },
+    "requiredAssetManifestFields": [
+      "assetId",
+      "revision",
+      "contractVersion",
+      "responsibleRole",
+      "sourcePath",
+      "runtimeAssetPath",
+      "sourceProvider",
+      "license",
+      "commercialUseVerified",
+      "delightingVerified",
+      "sourceContentSha256",
+      "evidenceSha256",
+      "qaStatus",
+      "evidenceReferences"
+    ]
+  },
+  "mandatoryQaEvidence": {
+    "model3d": {
+      "contactSheetSixViewsPng": true,
+      "wireframePngWhenGeometryChanged": true,
+      "uvCheckerPngWhenUvChanged": true,
+      "unityUrpMaterialOrDeformationPng": true,
+      "geometryAndProvenanceMetricsJson": true
+    },
+    "combatAndWorldVfx": {
+      "minimumFilmstripFrameCount": 8,
+      "requireLifecycleCoverage": ["Anticipation", "ActiveOrImpact", "Recovery"],
+      "requireUnityUrpCaptureEnvironment": true,
+      "requireMotionCaptureWhenStaticInsufficient": true,
+      "vfxAndPerformanceMetricsJson": true
+    }
+  }
+}

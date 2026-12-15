@@ -1,0 +1,18 @@
+#!/bin/sh
+# =============================================================================
+# Purpose: Repository-tracked Git pre-push hook preserving Git LFS object upload
+#          when core.hooksPath is pointed to .githooks.
+# Rationale: Customizing core.hooksPath overrides .git/hooks/pre-push; forwarding
+#            here ensures Git LFS objects are always uploaded before refs update.
+# Consequence of omission: Binary assets tracked by Git LFS would push pointer
+#            files without uploading underlying LFS objects, breaking clones.
+# =============================================================================
+
+set -eu
+
+if ! command -v git-lfs >/dev/null 2>&1 && ! git lfs version >/dev/null 2>&1; then
+  echo "[pre-push] ERROR: Git LFS is required for this repository but was not found in PATH." >&2
+  exit 1
+fi
+
+exec git lfs pre-push "$@"

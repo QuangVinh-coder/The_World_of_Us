@@ -1,0 +1,26 @@
+#!/bin/sh
+# =============================================================================
+# Purpose: Repository-tracked Git pre-commit hook enforcing secret, LFS, and
+#          governance boundary validation on staged index content.
+# Rationale: Runs Tools/Governance/verify-staged-commit.mjs before commit creation
+#            and fails closed if Node.js or the verifier script is unavailable.
+# Consequence of bypassing: Using --no-verify bypasses local checks; Gate 1/2
+#            audits still enforce full inspection prior to merge or push.
+# =============================================================================
+
+set -eu
+
+REPOSITORY_ROOT="$(git rev-parse --show-toplevel)"
+VERIFIER_SCRIPT="$REPOSITORY_ROOT/Tools/Governance/verify-staged-commit.mjs"
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "[pre-commit] ERROR: 'node' executable not found in PATH. Cannot verify staged content safely." >&2
+  exit 1
+fi
+
+if [ ! -f "$VERIFIER_SCRIPT" ]; then
+  echo "[pre-commit] ERROR: Missing staged commit verifier at '$VERIFIER_SCRIPT'." >&2
+  exit 1
+fi
+
+exec node "$VERIFIER_SCRIPT"
