@@ -1,0 +1,12 @@
+# Unity ignores generated project files globally. These are authored server projects.
+!*.csproj
+!*.sln
+.env
+bin/
+obj/
+TestResults/
+docker/data/
+docker/wal_archive/
+docker/basebackup/
+*.dump
+*.tar*

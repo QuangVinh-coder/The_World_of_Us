@@ -1,0 +1,72 @@
+# Per-project volumes keep each disposable drill away from developer databases.
+services:
+  postgres:
+    image: postgres:16-alpine
+    # Leave memory available for Unity on the 32 GiB development laptop.
+    mem_limit: 1g
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    environment: &database_environment
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - archive:/archive
+      - basebackup:/backup
+    # New volumes belong to root. The unprivileged archiver must be able to write.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        chown postgres:postgres /archive /backup
+        exec docker-entrypoint.sh postgres -c wal_level=replica -c archive_mode=on \
+          -c "archive_command=test ! -f /archive/%f && cp %p /archive/%f.partial && mv /archive/%f.partial /archive/%f"
+    healthcheck:
+      # TCP avoids the temporary socket-only server used by initdb. Allow a minute
+      # for first initialization on a cold laptop without polling continuously.
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  recovery:
+    profiles: ["drill"]
+    image: postgres:16-alpine
+    # Match the primary budget so recovery is measured under the same constraint.
+    mem_limit: 1g
+    network_mode: none
+    environment:
+      <<: *database_environment
+      RECOVERY_TARGET_TIME: ${RECOVERY_TARGET_TIME:-}
+    volumes:
+      - restored:/var/lib/postgresql/data
+      - archive:/archive:ro
+      - basebackup:/backup:ro
+    healthcheck:
+      # A read-only standby can accept connections before reaching the target.
+      # Require actual promotion and allow twice the initial startup window for replay.
+      test: ["CMD-SHELL", "psql -XAtq -U $$POSTGRES_USER -d $$POSTGRES_DB -c 'SELECT pg_is_in_recovery()' | grep -qx f"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+    # Never initialize a blank cluster or reuse an old promoted copy as evidence.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        test -n "$$RECOVERY_TARGET_TIME"
+        test -f /backup/cluster/backup_label
+        test -z "$$(ls -A "$$PGDATA")"
+        cp -a /backup/cluster/. "$$PGDATA/"
+        touch "$$PGDATA/recovery.signal"
+        exec docker-entrypoint.sh postgres -c archive_mode=off \
+          -c "restore_command=cp /archive/%f %p" \
+          -c "recovery_target_time=$$RECOVERY_TARGET_TIME" \
+          -c recovery_target_action=promote
+
+volumes:
+  data:
+  archive:
+  basebackup:
+  restored:

@@ -39,7 +39,8 @@ const FORBIDDEN_PATH_PATTERNS = [
   { pattern: /^\.agents\/mcp_config\.json$/i, allow: null, reason: "Machine-local Workspace MCP config (.agents/mcp_config.json)" },
   { pattern: /^(?:Library|Temp|Obj|Logs|UserSettings|Build|Builds|MemoryCaptures|Recordings)\//i, allow: null, reason: "Unity generated cache/build directory" },
   { pattern: /^(?:ArtSource|QA_Artifacts)\/_Scratch\//i, allow: null, reason: "Transient _Scratch staging directory" },
-  { pattern: /\.(?:pem|key|p12|pfx|csproj|sln|suo|user|blend1|blend2|blend3|kra~)$/i, allow: null, reason: "Forbidden private key, IDE project, or DCC backup file" },
+  { pattern: /\.(?:pem|key|p12|pfx|suo|user|blend1|blend2|blend3|kra~)$/i, allow: null, reason: "Forbidden private key, IDE user preference, or DCC backup file" },
+  { pattern: /\.(?:csproj|sln)$/i, allow: /^Server\/.+\.(?:csproj|sln)$/i, reason: "Unity-generated IDE project file (standalone .NET solutions/projects are permitted only under Server/**)" },
   { pattern: /(?:^|\/)(?:secrets|credentials)\.json$/i, allow: null, reason: "Forbidden local credentials file" },
 ];
 

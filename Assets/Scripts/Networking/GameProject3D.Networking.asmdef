@@ -1,0 +1,16 @@
+{
+    "name": "GameProject3D.Networking",
+    "references": ["GameProject3D.Domain"],
+    "versionDefines": [
+        {
+            "name": "com.firstgeargames.fishnet",
+            "expression": "",
+            "define": "GAMEPROJECT3D_FISHNET"
+        },
+        {
+            "name": "com.photonengine.fusion",
+            "expression": "[2.0.0,3.0.0)",
+            "define": "GAMEPROJECT3D_PHOTON_FUSION"
+        }
+    ]
+}

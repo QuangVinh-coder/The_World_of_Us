@@ -1,0 +1,2 @@
+# Keep migration bytes stable across Windows checkouts and Linux deployment.
+Migrations/*.sql text eol=lf

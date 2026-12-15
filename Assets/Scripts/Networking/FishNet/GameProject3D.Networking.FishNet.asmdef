@@ -1,0 +1,12 @@
+{
+    "name": "GameProject3D.Networking.FishNet",
+    "references": ["GameProject3D.Domain", "GameProject3D.Networking", "FishNet.Runtime"],
+    "defineConstraints": ["GAMEPROJECT3D_FISHNET"],
+    "versionDefines": [
+        {
+            "name": "com.firstgeargames.fishnet",
+            "expression": "",
+            "define": "GAMEPROJECT3D_FISHNET"
+        }
+    ]
+}

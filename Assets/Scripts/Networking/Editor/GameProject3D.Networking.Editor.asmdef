@@ -1,0 +1,5 @@
+{
+    "name": "GameProject3D.Networking.Editor",
+    "includePlatforms": ["Editor"],
+    "references": ["GameProject3D.Networking"]
+}

@@ -1,0 +1,39 @@
+{
+  "checked_on": "2026-12-16",
+  "currency": "USD",
+  "peak_ccu": [25, 100, 250, 500, 1000, 2000, 5000],
+  "sources": {
+    "photon_cloud": "https://www.photonengine.com/fusion/pricing",
+    "photon_hosting": "https://doc.photonengine.com/fusion/v2/manual/network-topologies",
+    "fishnet": "https://github.com/FirstGearGames/FishNet",
+    "linux_servers": "https://www.digitalocean.com/pricing/droplets",
+    "outbound_transfer": "https://docs.digitalocean.com/products/droplets/details/pricing/#bandwidth-billing"
+  },
+  "linux": {
+    "monthly_compute_usd": 42,
+    "peak_ccu_per_server": 100,
+    "included_outbound_gib_per_server": 4000,
+    "outbound_gib_per_peak_ccu": 45,
+    "additional_usd_per_gib": 0.01,
+    "monthly_postgresql_usd": 24,
+    "postgresql_included_gib": 4000
+  },
+  "photon": {
+    "public_monthly_usd": {"100": 0, "500": 125, "1000": 250, "2000": 500},
+    "premium_usd_per_peak_ccu": 0.50,
+    "premium_minimum_usd": 1000,
+    "included_gb_per_subscribed_ccu": 3,
+    "cloud_gb_per_peak_ccu": 3,
+    "asia_additional_usd_per_gb": 0.10
+  },
+  "assumptions": [
+    "Scenario only. No capacity, relay fraction or bandwidth has been measured for production.",
+    "Each 4 GiB Linux CPU-Optimized Droplet with two virtual CPUs is provisionally sized for two 50-player sessions. Round up for every partially filled host.",
+    "One self-managed 4 GiB Basic Droplet runs PostgreSQL for both alternatives at every scale. This is a cost floor. Capacity, replicas, backups, taxes and labor are excluded.",
+    "The team pools outbound allowances from all full-month servers including PostgreSQL. Private database traffic is assumed free.",
+    "45 GiB outbound per peak CCU approximates 18 KiB/s at near-continuous use. Both stacks pay the same host charges. FishNet uses the free core.",
+    "Separately assume 3 decimal GB per peak CCU through Photon Cloud to exercise the included allowance. Replace this planning input with measured relay and service traffic.",
+    "One eligible game uses the free 100 CCU plan up to 300 GB. Paid Asia overage applies only on paid plans. Exclude stacking and bursts. Above 2000 use Premium on all peak CCU.",
+    "No simulation randomness. Dollar totals use cents and unit costs use four decimals, rounded half up."
+  ]
+}
