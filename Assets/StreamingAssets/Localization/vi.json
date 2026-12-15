@@ -1,0 +1,108 @@
+{
+    "entries": [
+        {
+            "key": "TITLE",
+            "value": "BÃI TẬP VEN ĐỒI"
+        },
+        {
+            "key": "VITALS",
+            "value": "Thể lực   {0} / {1}      Kho đồ   {2} / {3}"
+        },
+        {
+            "key": "STATUS",
+            "value": "Độ bền   {0}%      Liên đòn   {1}   ·   {2}"
+        },
+        {
+            "key": "Idle",
+            "value": "Sẵn sàng"
+        },
+        {
+            "key": "Anticipation",
+            "value": "Lấy đà"
+        },
+        {
+            "key": "Active",
+            "value": "Ra đòn"
+        },
+        {
+            "key": "Recovery",
+            "value": "Hồi sức"
+        },
+        {
+            "key": "Interrupted",
+            "value": "Gián đoạn"
+        },
+        {
+            "key": "SWITCH",
+            "value": "VI  /  EN"
+        },
+        {
+            "key": "CONTROLS",
+            "value": "WASD  Di chuyển     Shift  Chạy     C  Cúi     Space  Nhảy     Chuột phải  Xoay góc nhìn"
+        },
+        {
+            "key": "EXPLORE",
+            "value": "Đến gần một điểm tương tác"
+        },
+        {
+            "key": "Gathering",
+            "value": "Giữ E  ·  Thu thập nguyên liệu"
+        },
+        {
+            "key": "Maintenance",
+            "value": "Giữ E  ·  Bảo trì trang bị"
+        },
+        {
+            "key": "Target",
+            "value": "Chuột trái  ·  Tấn công liên tiếp vào hình nộm"
+        },
+        {
+            "key": "GATHERED",
+            "value": "Đã thu thập nguyên liệu"
+        },
+        {
+            "key": "REPAIRED",
+            "value": "Đã bảo trì trang bị"
+        },
+        {
+            "key": "HIT",
+            "value": "Đánh trúng hình nộm"
+        },
+        {
+            "key": "ERR_INVALID_DELTA",
+            "value": "Thời gian không hợp lệ"
+        },
+        {
+            "key": "ERR_STAMINA_INSUFFICIENT",
+            "value": "Không đủ thể lực"
+        },
+        {
+            "key": "ERR_INVENTORY_CAPACITY_EXCEEDED",
+            "value": "Kho đồ đã đầy"
+        },
+        {
+            "key": "ERR_ACTION_LOCKED",
+            "value": "Chưa thể thực hiện thao tác này"
+        },
+        {
+            "key": "ERR_DUPLICATE_HIT_IGNORED",
+            "value": "Đòn đánh đã được ghi nhận"
+        },
+        {
+            "key": "ERR_DURABILITY_ALREADY_FULL",
+            "value": "Trang bị đã đạt độ bền tối đa"
+        },
+        {
+            "key": "ERR_INVALID_QUANTITY",
+            "value": "Số lượng không hợp lệ"
+        },
+        {
+            "key": "ERR_MATERIAL_REQUIRED",
+            "value": "Cần thu thập nguyên liệu"
+        },
+        {
+            "key": "ERR_INVALID_TARGET",
+            "value": "Mục tiêu không hợp lệ"
+        }
+    ]
+}

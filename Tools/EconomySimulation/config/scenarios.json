@@ -1,0 +1,28 @@
+{
+  "seed": 20260201,
+  "simulation_days": 180,
+  "initial_wallet": 500,
+  "npc_treasury_cap": 3600,
+  "npc_initial_balance": 300,
+  "npc_stock_per_item": 1500,
+  "npc_purchase_price": 3,
+  "peer_price": 4,
+  "npc_sale_price": 5,
+  "maintenance_cost": 2,
+  "maximum_daily_wear": 8,
+  "absence_start": 30,
+  "return_day": 60,
+  "absent_players": 2,
+  "archetypes": {
+    "FieldExplorer": {"produces": "sample", "needs": "supply"},
+    "ResourceGatherer": {"produces": "fiber", "needs": "sample"},
+    "ArtisanProducer": {"produces": "kit", "needs": "fiber"},
+    "Provisioner": {"produces": "supply", "needs": "kit"}
+  },
+  "scenarios": {
+    "solo_online": [1, 0, 0, 0],
+    "skewed_small_community": [8, 1, 1, 0],
+    "balanced_small_community": [5, 5, 5, 5],
+    "returning_absent_player": [3, 3, 2, 2]
+  }
+}

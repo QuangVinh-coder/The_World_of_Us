@@ -1,0 +1,21 @@
+{
+  "assetId": "Prop_CourtyardLantern_01",
+  "revision": "2A.0.1",
+  "contractVersion": "0.1.0",
+  "responsibleRole": "Asset-Executor",
+  "sourcePath": "ArtSource/Benchmark/Equipment/Prop_CourtyardLantern_01.blend",
+  "runtimeAssetPath": "Assets/Art/Benchmark/Equipment/Prop_CourtyardLantern_01_LOD0.fbx",
+  "sourceProvider": "Blender-Original",
+  "license": "Project-Original-All-Rights-Reserved",
+  "commercialUseVerified": true,
+  "delightingVerified": true,
+  "sourceContentSha256": "16a071273160d06ffca4bcfcee2fcae3ec1ca545db5c93a931fd419e08ef5f7b",
+  "evidenceSha256": "574d4932b9416a7459ea1d0411372c5ac3e88e069a6425234b378fe4ff246a66",
+  "qaStatus": "GATE1_VERIFIED_PENDING_GATE2",
+  "evidenceReferences": [
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Prop_CourtyardLantern_01_ContactSheet_6View.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Prop_CourtyardLantern_01_Wireframe.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Prop_CourtyardLantern_01_UVChecker.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Prop_CourtyardLantern_01_Metrics.json"
+  ]
+}

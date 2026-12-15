@@ -1,0 +1,21 @@
+{
+  "assetId": "Prop_CalibrationProbe_01",
+  "revision": "2A.0.1",
+  "contractVersion": "0.1.0",
+  "responsibleRole": "Asset-Executor",
+  "sourcePath": "ArtSource/Benchmark/Calibration/Prop_CalibrationProbe_01.blend",
+  "runtimeAssetPath": "Assets/Art/Benchmark/Calibration/Prop_CalibrationProbe_01_LOD0.fbx",
+  "sourceProvider": "Blender-Original",
+  "license": "Project-Original-All-Rights-Reserved",
+  "commercialUseVerified": true,
+  "delightingVerified": true,
+  "sourceContentSha256": "4da6f1e99ed2ad5cf3d98a08d230b3dbe9f795b73383b4acc577a60990f20dda",
+  "evidenceSha256": "780065c73795ff6930c37d74b3d6825c3e7b78f59a2e21f37e04862498c8f667",
+  "qaStatus": "GATE1_VERIFIED_PENDING_GATE2",
+  "evidenceReferences": [
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Prop_CalibrationProbe_01_ContactSheet_6View.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Prop_CalibrationProbe_01_Wireframe.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Prop_CalibrationProbe_01_UVChecker.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/blender_unity_calibration_report.json"
+  ]
+}

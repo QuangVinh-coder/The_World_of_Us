@@ -1,0 +1,10 @@
+{
+    "name": "GameProject3D.Runtime",
+    "references": [
+        "GameProject3D.Domain",
+        "GameProject3D.Localization",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ]
+}

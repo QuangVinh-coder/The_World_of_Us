@@ -1,0 +1,21 @@
+{
+  "assetId": "Equipment_TravelerStaff_01",
+  "revision": "2A.0.1",
+  "contractVersion": "0.1.0",
+  "responsibleRole": "Asset-Executor",
+  "sourcePath": "ArtSource/Benchmark/Equipment/Equipment_TravelerStaff_01.blend",
+  "runtimeAssetPath": "Assets/Art/Benchmark/Equipment/Equipment_TravelerStaff_01_LOD0.fbx",
+  "sourceProvider": "Blender-Original",
+  "license": "Project-Original-All-Rights-Reserved",
+  "commercialUseVerified": true,
+  "delightingVerified": true,
+  "sourceContentSha256": "869b5fe5e26c96106864b57d4749efb00e0306be25bf8532a0b0108e825e4ef9",
+  "evidenceSha256": "49ca8e91e04acdf3132fe3655c8ac3ff688ab20cda8c10d111903168217ee66f",
+  "qaStatus": "GATE1_VERIFIED_PENDING_GATE2",
+  "evidenceReferences": [
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Equipment_TravelerStaff_01_ContactSheet_6View.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Equipment_TravelerStaff_01_Wireframe.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Equipment_TravelerStaff_01_UVChecker.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Equipment_TravelerStaff_01_Metrics.json"
+  ]
+}

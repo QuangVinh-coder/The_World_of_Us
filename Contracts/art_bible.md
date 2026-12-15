@@ -65,7 +65,8 @@ Before authoring mass production assets or locking numerical Art Bible budgets, 
 
 | Parameter Group | Current Status | Unlock Condition |
 |---|---|---|
-| Character, Prop, Architecture & VFX Triangle / LOD Budgets | `UNVERIFIED` | Measured in `Phase 2A` World-Identity Benchmark Scene + `[STOP-ART-REVIEW]`. |
-| Exact Character Height, Camera Framing & Silhouette Ratios | `UNVERIFIED` | Validated with 3rd-person camera prototype (`D75`) + `[STOP-ART-REVIEW]`. |
-| Master Color Palette, Value Ranges & Custom Toon/Stylized Shader Spec | `UNVERIFIED` | Look-Development iteration in Unity 6 URP + `[STOP-ART-REVIEW]`. |
-| URP Shadow Atlas Sizes, Cascade Counts & SSAO Cost on RTX 3050 | `UNVERIFIED` | Standalone Build GPU/VRAM profiling on target hardware (`D116`). |
+| Blender `4.5.4 LTS` -> Unity `6000.0.74f1` URP `17.0.4` RenderGraph/SRP Batcher Pipeline & Baseline Diorama RTX 3050 Profiling (`144.0 FPS`, `2.78 ms` GPU, `0.146 GiB` VRAM) | `VERIFIED` *(Technical Pipeline Only — Phase 2A)* | Proven on untouched `PC_RPAsset.asset` (`1920x1080` Standalone); re-profile automatically as hero/environment art complexity scales in Phase 3–4. |
+| Character, Prop, Architecture & VFX Production Polycount / LOD Budgets | `UNVERIFIED` *(Art Lock Deferred to Phase 3–4)* | Finalized after hero/environment visual elevation (GenAI/sculpt/texture pipeline) + Owner `[STOP-ART-REVIEW]` for `v1.0`. |
+| Hero Character Visual Quality, Facial/Anatomy Proportions & Silhouette Ratios | `UNVERIFIED` *(Art Lock Deferred to Phase 3–4)* | Elevated in Phase 3–4 production quality pass + `[STOP-ART-REVIEW]`. |
+| Master Color Palette, Value Ranges & Final Stylized Shader Spec | `UNVERIFIED` *(Art Lock Deferred to Phase 3–4)* | Final Look-Development pass in Phase 3–4 + `[STOP-ART-REVIEW]`. |
+| Production-Density URP Shadow Atlas, Cascade & SSAO Cost on RTX 3050 | `UNVERIFIED` *(Baseline Diorama Verified; Full-Scene Pending)* | Re-profiled on Phase 4 Vertical Slice Standalone Build (`D116`). |

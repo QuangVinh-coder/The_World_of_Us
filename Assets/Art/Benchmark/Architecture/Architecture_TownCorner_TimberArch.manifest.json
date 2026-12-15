@@ -1,0 +1,21 @@
+{
+  "assetId": "Architecture_TownCorner_TimberArch",
+  "revision": "2A.0.1",
+  "contractVersion": "0.1.0",
+  "responsibleRole": "Asset-Executor",
+  "sourcePath": "ArtSource/Benchmark/Architecture/Architecture_TownCorner.blend",
+  "runtimeAssetPath": "Assets/Art/Benchmark/Architecture/Architecture_TownCorner_TimberArch_LOD0.fbx",
+  "sourceProvider": "Blender-Original",
+  "license": "Project-Original-All-Rights-Reserved",
+  "commercialUseVerified": true,
+  "delightingVerified": true,
+  "sourceContentSha256": "db265c3bdd5bb00bce185ac7acd6eb9ef5f9990f928be1a3ea03f7832763ba43",
+  "evidenceSha256": "2aa2acc086668fe96d8b84cc5b66d963d131037d83c59178695b4a9cb7e0e201",
+  "qaStatus": "GATE1_VERIFIED_PENDING_GATE2",
+  "evidenceReferences": [
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Architecture_TownCorner_ContactSheet_6View.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Architecture_TownCorner_Wireframe.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Architecture_TownCorner_UVChecker.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Architecture_TownCorner_Metrics.json"
+  ]
+}

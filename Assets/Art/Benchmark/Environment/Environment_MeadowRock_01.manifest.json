@@ -1,0 +1,21 @@
+{
+  "assetId": "Environment_MeadowRock_01",
+  "revision": "2A.0.1",
+  "contractVersion": "0.1.0",
+  "responsibleRole": "Asset-Executor",
+  "sourcePath": "ArtSource/Benchmark/Environment/Environment_NatureKit.blend",
+  "runtimeAssetPath": "Assets/Art/Benchmark/Environment/Environment_MeadowRock_01_LOD0.fbx",
+  "sourceProvider": "Blender-Original",
+  "license": "Project-Original-All-Rights-Reserved",
+  "commercialUseVerified": true,
+  "delightingVerified": true,
+  "sourceContentSha256": "8608f80a1ac6c7ab22a556f09c84883b985332c8e13b2cdc4ee05ffe8e1d9ef1",
+  "evidenceSha256": "42d8a842e8c2ee17ae629e83c2fd18f787673522d43fe48b96d5c7332a3fdf7a",
+  "qaStatus": "GATE1_VERIFIED_PENDING_GATE2",
+  "evidenceReferences": [
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Environment_NatureKit_ContactSheet_6View.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Environment_NatureKit_Wireframe.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Environment_NatureKit_UVChecker.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Environment_NatureKit_Metrics.json"
+  ]
+}

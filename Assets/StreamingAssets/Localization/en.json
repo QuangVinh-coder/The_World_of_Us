@@ -1,0 +1,108 @@
+{
+    "entries": [
+        {
+            "key": "TITLE",
+            "value": "HILLSIDE TRAINING GROUNDS"
+        },
+        {
+            "key": "VITALS",
+            "value": "Stamina   {0} / {1}      Pack   {2} / {3}"
+        },
+        {
+            "key": "STATUS",
+            "value": "Durability   {0}%      Combo   {1}   ·   {2}"
+        },
+        {
+            "key": "Idle",
+            "value": "Ready"
+        },
+        {
+            "key": "Anticipation",
+            "value": "Wind-up"
+        },
+        {
+            "key": "Active",
+            "value": "Strike"
+        },
+        {
+            "key": "Recovery",
+            "value": "Recovery"
+        },
+        {
+            "key": "Interrupted",
+            "value": "Interrupted"
+        },
+        {
+            "key": "SWITCH",
+            "value": "VI  /  EN"
+        },
+        {
+            "key": "CONTROLS",
+            "value": "WASD  Move     Shift  Sprint     C  Crouch     Space  Jump     Right mouse  Orbit"
+        },
+        {
+            "key": "EXPLORE",
+            "value": "Approach an interaction point"
+        },
+        {
+            "key": "Gathering",
+            "value": "Hold E  ·  Gather materials"
+        },
+        {
+            "key": "Maintenance",
+            "value": "Hold E  ·  Repair equipment"
+        },
+        {
+            "key": "Target",
+            "value": "Left mouse  ·  Chain attacks on the dummy"
+        },
+        {
+            "key": "GATHERED",
+            "value": "Material collected"
+        },
+        {
+            "key": "REPAIRED",
+            "value": "Equipment repaired"
+        },
+        {
+            "key": "HIT",
+            "value": "Dummy hit"
+        },
+        {
+            "key": "ERR_INVALID_DELTA",
+            "value": "Invalid time step"
+        },
+        {
+            "key": "ERR_STAMINA_INSUFFICIENT",
+            "value": "Not enough stamina"
+        },
+        {
+            "key": "ERR_INVENTORY_CAPACITY_EXCEEDED",
+            "value": "Inventory full"
+        },
+        {
+            "key": "ERR_ACTION_LOCKED",
+            "value": "Action unavailable"
+        },
+        {
+            "key": "ERR_DUPLICATE_HIT_IGNORED",
+            "value": "Hit already counted"
+        },
+        {
+            "key": "ERR_DURABILITY_ALREADY_FULL",
+            "value": "Equipment already at full durability"
+        },
+        {
+            "key": "ERR_INVALID_QUANTITY",
+            "value": "Invalid quantity"
+        },
+        {
+            "key": "ERR_MATERIAL_REQUIRED",
+            "value": "Gather a material first"
+        },
+        {
+            "key": "ERR_INVALID_TARGET",
+            "value": "Invalid target"
+        }
+    ]
+}

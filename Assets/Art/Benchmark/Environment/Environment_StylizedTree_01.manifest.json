@@ -1,0 +1,21 @@
+{
+  "assetId": "Environment_StylizedTree_01",
+  "revision": "2A.0.1",
+  "contractVersion": "0.1.0",
+  "responsibleRole": "Asset-Executor",
+  "sourcePath": "ArtSource/Benchmark/Environment/Environment_NatureKit.blend",
+  "runtimeAssetPath": "Assets/Art/Benchmark/Environment/Environment_StylizedTree_01_LOD0.fbx",
+  "sourceProvider": "Blender-Original",
+  "license": "Project-Original-All-Rights-Reserved",
+  "commercialUseVerified": true,
+  "delightingVerified": true,
+  "sourceContentSha256": "903f4f5657624446046007b91d9de9620d6bd88f6d8a29ff3485caf9d9d54f2b",
+  "evidenceSha256": "42d8a842e8c2ee17ae629e83c2fd18f787673522d43fe48b96d5c7332a3fdf7a",
+  "qaStatus": "GATE1_VERIFIED_PENDING_GATE2",
+  "evidenceReferences": [
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Environment_NatureKit_ContactSheet_6View.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Environment_NatureKit_Wireframe.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Environment_NatureKit_UVChecker.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Environment_NatureKit_Metrics.json"
+  ]
+}

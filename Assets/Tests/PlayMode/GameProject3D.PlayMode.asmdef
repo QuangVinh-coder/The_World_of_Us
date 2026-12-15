@@ -1,0 +1,22 @@
+{
+    "name": "GameProject3D.PlayMode",
+    "references": [
+        "GameProject3D.Domain",
+        "GameProject3D.Localization",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "GameProject3D.Runtime",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}

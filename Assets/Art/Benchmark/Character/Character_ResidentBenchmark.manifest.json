@@ -1,0 +1,21 @@
+{
+  "assetId": "Character_ResidentBenchmark",
+  "revision": "2A.0.1",
+  "contractVersion": "0.1.0",
+  "responsibleRole": "Asset-Executor",
+  "sourcePath": "ArtSource/Benchmark/Character/Character_ResidentBenchmark.blend",
+  "runtimeAssetPath": "Assets/Art/Benchmark/Character/Character_ResidentBenchmark_LOD0.fbx",
+  "sourceProvider": "Blender-Original",
+  "license": "Project-Original-All-Rights-Reserved",
+  "commercialUseVerified": true,
+  "delightingVerified": true,
+  "sourceContentSha256": "248d8ea01622341d1685bf1dd1efe6a59d4586ae392995ad562ac72d12de5770",
+  "evidenceSha256": "28a4a9ce80d25dde8f8232ff6c4f6ffab8fad3c0beee4108c888c0560b0516e5",
+  "qaStatus": "GATE1_VERIFIED_PENDING_GATE2",
+  "evidenceReferences": [
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Character_ResidentBenchmark_ContactSheet_6View.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Character_ResidentBenchmark_Wireframe.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Character_ResidentBenchmark_UVChecker.png",
+    "QA_Artifacts/Phase-2A/AssetBenchmark/Character_ResidentBenchmark_Metrics.json"
+  ]
+}
