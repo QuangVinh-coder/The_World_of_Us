@@ -1,8 +1,9 @@
 # =============================================================================
 # Unified Workspace & Unity Project .gitignore
 # Root: D:/GameProject/3D_Project/GameProject3D
-# Tracks: Assets/ (with .meta), Packages/, ProjectSettings/, .agents/,
-#         Contracts/, docs/, ArtSource/, QA_Artifacts/, AGENTS.md
+# Tracks: Assets/ (with .meta), Packages/, ProjectSettings/, Contracts/,
+#         ArtSource/, QA_Artifacts/, Server/, Tools/, AGENTS.md
+# Local-Only (Ignored): /.agents/, /docs/ (OWNER_LOCKED Policy 6B)
 # =============================================================================
 
 # --- Unity Generated & Local State Directories (Root-Anchored) ---
@@ -20,9 +21,9 @@
 /[Aa]ssets/StreamingAssets/aa.meta
 /[Aa]ssets/StreamingAssets/aa/*
 
-# --- Machine-Local Workspace MCP Runtime Config (Keep Template Tracked) ---
-/.agents/mcp_config.json
-!/.agents/mcp_config.template.json
+# --- Local-Only Multi-Agent Governance, MCP Config & Project Docs (OWNER_LOCKED 6B) ---
+/.agents/
+/docs/
 
 # --- Transient / Regenerable Scratch Buffers (Not Committed to Git LFS) ---
 /ArtSource/_Scratch/
