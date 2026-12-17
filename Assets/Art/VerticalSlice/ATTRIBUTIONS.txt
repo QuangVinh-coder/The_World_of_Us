@@ -1,0 +1,18 @@
+Character_VerticalSliceResident  |  Revision 6.1.2
+
+1. Garments and boots
+   MIT (microsoft/TRELLIS.2-4B). https://huggingface.co/microsoft/TRELLIS.2-4B
+   The project retained the approved in-house retopology and delighted garment textures.
+   No raw generated mesh or model weights ship in the runtime asset.
+   Garment source SHA-256 f2167bc0e4734c8792827d680fe79c89a95ce4bdf217d65be0bb02246300b3e0
+
+2. Head, hair, eyes, expressions, neck and relaxed five-finger hands
+   VRoid Studio Default Presets (Owner-Authored QuangVinh, Commercial-Use Permitted).
+   The Owner supplied resident_vroid_cc0.vrm and confirmed the commercial rights.
+   Owner source SHA-256 de92f6ce05bf18fcb12fb0d4f393a14cebd44509e80d66d20ccd409acf54f5a7
+
+3. Project-Original-Proprietary
+   The project assembled both detail levels, folded shirt collar, atlas, skinning,
+   sockets and nine retargeted clips in Blender 4.5.4 LTS.
+   Resident source SHA-256 9cb7812662c20a9698572a9f88569d6f2629a124dada23cba9fdfd4472e0b0de
+   The other fifteen Vertical Slice assets retain their Project-Original-Proprietary status.

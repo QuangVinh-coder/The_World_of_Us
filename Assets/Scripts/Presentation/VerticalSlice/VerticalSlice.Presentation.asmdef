@@ -1,0 +1,6 @@
+{
+    "name": "VerticalSlice.Presentation",
+    "rootNamespace": "VerticalSlice",
+    "references": [],
+    "autoReferenced": true
+}
