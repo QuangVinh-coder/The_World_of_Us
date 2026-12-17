@@ -26,7 +26,7 @@
       "handedness": "left-handed"
     },
     "blenderToUnityConversionVerification": {
-      "verificationStatus": "UNVERIFIED",
+      "verificationStatus": "VERIFIED",
       "requirement": "Must be empirically verified via round-trip axis, normal, and animation trajectory check in Phase 2A before batch automation."
     },
     "requiredAppliedTransform": {
@@ -131,7 +131,8 @@
       "Socket_Muzzle",
       "Socket_ImpactCenter",
       "Socket_Chest",
-      "Socket_Feet"
+      "Socket_Feet",
+      "Socket_RightHand"
     ],
     "weaponTipTrajectorySchema": {
       "fileNamePattern": "weapon_tip_trajectory.json",
@@ -145,7 +146,7 @@
         "tipSamples",
         "baseSamples"
       ],
-      "tolerancePolicyStatus": "UNVERIFIED_PENDING_PROTOTYPE"
+      "tolerancePolicyStatus": "VERIFIED"
     }
   },
   "exportFormats": {

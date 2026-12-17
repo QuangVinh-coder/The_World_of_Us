@@ -34,14 +34,27 @@ const MINIMUM_ALPHA_SECRET_ENTROPY = 4.1;
 // Minimum length for alphabetic-only high-entropy strings (24 characters avoids flagging descriptive English class or method names).
 const MINIMUM_ALPHA_SECRET_LENGTH = 24;
 
+// Purpose: Reject staged files that belong to machine-local credentials, IDE caches,
+// or Policy 6C local-only directories/files even if forced into the index with `git add -f`.
+// Rationale: `.gitignore` prevents accidental staging of untracked paths, but `git add -f` or
+// stale index entries can bypass `.gitignore`; enforcing fail-closed regex guards here guarantees
+// Policy 6C local-only paths never re-enter commit history.
+// Consequence of omission: A forced `git add -f` could leak local governance rules, internal docs,
+// MCP templates, raw DCC sources, or QA artifacts into public or shared Git commits.
 const FORBIDDEN_PATH_PATTERNS = [
   { pattern: /(?:^|\/)\.env(?:\..+)?$/i, allow: /(?:^|\/)\.env\.example$/i, reason: "Local .env environment file" },
-  { pattern: /^\.agents\/mcp_config\.json$/i, allow: null, reason: "Machine-local Workspace MCP config (.agents/mcp_config.json)" },
+  { pattern: /^\.agents\//i, allow: null, reason: "Policy 6C local-only governance directory (.agents/)" },
+  { pattern: /^docs\//i, allow: null, reason: "Policy 6C local-only documentation directory (docs/)" },
+  { pattern: /^AGENTS\.md$/i, allow: null, reason: "Policy 6C local-only multi-agent governance router (AGENTS.md)" },
+  { pattern: /^QA_Artifacts\//i, allow: null, reason: "Policy 6C local-only QA evidence directory (QA_Artifacts/)" },
+  { pattern: /^ArtSource\//i, allow: null, reason: "Policy 6C local-only DCC art source directory (ArtSource/)" },
+  { pattern: /^Contracts\/mcp_suite_lock\.json$/i, allow: null, reason: "Policy 6C local-only MCP suite lockfile (Contracts/mcp_suite_lock.json)" },
+  { pattern: /^Contracts\/mcp_config\.template\.json$/i, allow: null, reason: "Policy 6C local-only MCP configuration template (Contracts/mcp_config.template.json)" },
   { pattern: /^(?:Library|Temp|Obj|Logs|UserSettings|Build|Builds|MemoryCaptures|Recordings)\//i, allow: null, reason: "Unity generated cache/build directory" },
-  { pattern: /^(?:ArtSource|QA_Artifacts)\/_Scratch\//i, allow: null, reason: "Transient _Scratch staging directory" },
   { pattern: /\.(?:pem|key|p12|pfx|suo|user|blend1|blend2|blend3|kra~)$/i, allow: null, reason: "Forbidden private key, IDE user preference, or DCC backup file" },
   { pattern: /\.(?:csproj|sln)$/i, allow: /^Server\/.+\.(?:csproj|sln)$/i, reason: "Unity-generated IDE project file (standalone .NET solutions/projects are permitted only under Server/**)" },
   { pattern: /(?:^|\/)(?:secrets|credentials)\.json$/i, allow: null, reason: "Forbidden local credentials file" },
+  { pattern: /(?:^|\/)kaggle\.json$/i, allow: null, reason: "Forbidden local Kaggle API credentials file (kaggle.json)" },
 ];
 
 const LFS_REQUIRED_EXTENSIONS = new Set([
@@ -87,6 +100,22 @@ const SECRET_RULES = [
     classification: "DEFINITE",
     category: "Cloud / AI Provider Secret Key",
     regex: /\b((?:sk-(?:live|test|proj)-[A-Za-z0-9_-]{20,})|(?:xox[baprs]-[A-Za-z0-9-]{12,}))\b/g,
+  },
+  // Purpose: Block Hugging Face (hf_) and Kaggle (KGAT_) API tokens before commit creation.
+  // Rationale: Case-sensitive (/g) matching with strictly alphanumeric suffixes ([A-Za-z0-9])
+  // catches real provider tokens while preventing snake_case identifiers (such as KGAT_PREFIX_RULE)
+  // from causing false-positive self-blocks.
+  // Consequence of incorrect handling: Case-insensitive (/gi) or underscore-tolerant suffixes would
+  // block legitimate source identifiers, whereas omitting these rules risks leaking model/dataset keys.
+  {
+    classification: "DEFINITE",
+    category: "Hugging Face Access Token",
+    regex: /\b(hf_[A-Za-z0-9]{20,})\b/g,
+  },
+  {
+    classification: "DEFINITE",
+    category: "Kaggle API Token",
+    regex: /\b(KGAT_[A-Za-z0-9]{16,})\b/g,
   },
   {
     classification: "SUSPICIOUS",

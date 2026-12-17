@@ -48,21 +48,42 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($repositoryRootRaw)) {
 }
 $repositoryRoot = (Resolve-Path -LiteralPath $repositoryRootRaw.Trim()).Path
 
+# Purpose: Validate tracked repository files that must exist in every clean Git clone,
+# while checking Policy 6C local-only workstation governance files non-fatally.
+# Rationale: Under Policy 6C, AGENTS.md, Contracts\mcp_config.template.json, and
+# Contracts\mcp_suite_lock.json remain strictly local on disk and are excluded from GitHub;
+# requiring them fatally would break clean clones on secondary machines or CI runners.
+# Consequence of misconfiguration: Missing tracked markers indicate a corrupt or partial clone
+# and must abort setup, whereas missing local-only markers simply log an informational notice.
 $expectedMarkers = @(
-    "AGENTS.md",
     "ProjectSettings\ProjectVersion.txt",
     ".githooks\pre-commit",
     ".githooks\pre-push",
     "Tools\Governance\verify-staged-commit.mjs",
-    ".agents\mcp_config.template.json"
+    "Contracts\art_bible.md",
+    "Contracts\asset_contract.json"
 )
 foreach ($marker in $expectedMarkers) {
     $markerPath = Join-Path $repositoryRoot $marker
     if (-not (Test-Path -LiteralPath $markerPath)) {
-        throw "Repository integrity check failed: required file '$marker' is missing under '$repositoryRoot'."
+        throw "Repository integrity check failed: required tracked file '$marker' is missing under '$repositoryRoot'."
     }
 }
 Write-Host "[OK] Unified Workspace, Unity & Git Root verified: $repositoryRoot"
+
+$optionalLocalMarkers = @(
+    "AGENTS.md",
+    "Contracts\mcp_config.template.json",
+    "Contracts\mcp_suite_lock.json"
+)
+foreach ($optionalMarker in $optionalLocalMarkers) {
+    $optionalMarkerPath = Join-Path $repositoryRoot $optionalMarker
+    if (Test-Path -LiteralPath $optionalMarkerPath) {
+        Write-Host "[OK] Local-only Policy 6C governance file detected: $optionalMarker"
+    } else {
+        Write-Host "[INFO] Optional local-only Policy 6C file '$optionalMarker' is absent in this clone (expected on clean GitHub clones)."
+    }
+}
 
 # 3. Configure Git LFS filters locally FIRST (--skip-repo updates .git/config filters cleanly
 #    without conflicting with custom core.hooksPath), THEN bind core.hooksPath = .githooks.
@@ -88,14 +109,19 @@ if ([string]::IsNullOrWhiteSpace($configuredName) -or [string]::IsNullOrWhiteSpa
 }
 
 # 5. Initialize machine-local .agents/mcp_config.json safely ONLY if absent (never overwrite existing local file,
-#    and never pre-fill unverified machine paths or API credentials).
-$localMcpConfigPath = Join-Path $repositoryRoot ".agents\mcp_config.json"
+#    and never pre-fill unverified machine paths or API credentials). Under Policy 6C, /.agents/ is git-ignored
+#    and absent on a fresh clone, so create the directory first before writing the initial config file.
+$localAgentsDirectory = Join-Path $repositoryRoot ".agents"
+if (-not (Test-Path -LiteralPath $localAgentsDirectory)) {
+    New-Item -ItemType Directory -Path $localAgentsDirectory -Force | Out-Null
+}
+$localMcpConfigPath = Join-Path $localAgentsDirectory "mcp_config.json"
 if (Test-Path -LiteralPath $localMcpConfigPath) {
     Write-Host "[OK] Preserved existing machine-local MCP configuration: $localMcpConfigPath"
 } else {
     $minimalSafeMcpJson = "{\n  `"mcpServers`": {}\n}\n" -replace "\\n", "`n"
     [System.IO.File]::WriteAllText($localMcpConfigPath, $minimalSafeMcpJson, (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host "[OK] Created clean machine-local MCP config at '$localMcpConfigPath' (refer to .agents/mcp_config.template.json when enabling Phase 3 servers)."
+    Write-Host "[OK] Created clean machine-local MCP config at '$localMcpConfigPath' (populate from local Contracts/mcp_config.template.json if present on this workstation)."
 }
 
 Write-Host "[COMPLETE] Development environment setup succeeded with zero global modifications."

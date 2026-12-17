@@ -1,72 +1,69 @@
-# ART BIBLE (v0.1 Foundation Framework) — Anime-Inspired Stylized Fantasy 3D
+# ART BIBLE (v0.2 Pre-Review Candidate) — Anime-Inspired Stylized Fantasy 3D
 
-> **Document Status:** `OWNER_APPROVED` Direction / `UNVERIFIED` Empirical Budgets (`v0.1`).
-> **Important Constraint (`D114`, `D116`):** Numerical polygon budgets, LOD thresholds, exact character proportions in meters, master color swatches, and URP shadow/post-processing costs are intentionally **NOT** fabricated in `v0.1`. They remain `UNVERIFIED` until measured on the **World-Identity Art Benchmark Scene** on the locked `4096 MiB` VRAM target hardware and approved by the Owner at `[STOP-ART-REVIEW]`.
+> **Document Status:** `OWNER_APPROVED` Direction / `UNVERIFIED` Final `v1.0` Budgets (Pending Blind Gate 2 & Owner `[STOP-ART-REVIEW]`).
+> **Baseline Constraint (`D114`, `D116`):** Final production polygon ceilings, character proportion locks, master color swatches, and URP shadow/post-processing budgets advance to `v1.0` (`Art Freeze`) only after empirical verification on the **`4096 MiB` Dedicated VRAM** target hardware and explicit Owner sign-off at `[STOP-ART-REVIEW]`.
 
 ---
 
-## 1. Visual Identity & Aesthetic Principles (`D114`, `D115`, `D72`)
+## 1. Visual Identity & Aesthetic Principles (`D72`, `D114`, `D115`)
 
 - **Approved Direction:** **Anime-Inspired Stylized Fantasy 3D** (`D114`) set in an original pre-industrial fantasy world where rule-bound magic coexists with everyday community life, craftsmanship, and wilderness adventure (`D61`, `D62`, `D72`).
 - **Principle-Only Reference Synthesis (Zero Asset or IP Imitation):**
-  - **Lived-In World & Community Warmth (Reference Principle: *Palia*):** Welcoming architectural proportions, readable wood/stone/plaster material grouping, cozy habitable spaces, harmonious value/saturation control, and a strong sense of belonging in settlements.
-  - **Character Appeal, Arcane Clarity & Wonder (Reference Principle: *Genshin Impact*):** Clean anime-inspired facial/silhouette readability at third-person camera distances (`D75`), crisp stylized shading transitions, legible magical and combat visual effects against natural backdrops, and evocative frontier vistas.
+  - **Lived-In World & Community Warmth (Reference Principle: *Palia*):** Welcoming architectural proportions, readable wood/stone/plaster material grouping, cozy habitable spaces, harmonious value/saturation control, and an inviting sense of belonging in settlements.
+  - **Character Appeal, Arcane Clarity & Wonder (Reference Principle: *Genshin Impact*):** Clean anime-inspired facial/silhouette readability at third-person camera distances (`D75`), warm subsurface skin ramp transitions, legible magical and combat visual effects against natural backdrops, and evocative frontier vistas.
 - **Originality & Anti-Plagiarism Mandate (`D115`, `D121`):**
   - **Strictly Forbidden:** Copying character designs, recognizable costumes, signature architectural silhouettes, emblems, UI layouts, shaders, audio, or copyrighted assets from *Palia*, *Genshin Impact*, or any external IP.
-  - **GenAI Prompt Ban:** Franchise titles (*"Palia"*, *"Genshin Impact"*, etc.) and copyrighted screenshots/artwork must **NEVER** appear in text or image inputs passed to Cloud Generative AI tools (`genai-3d-mcp`). Prompts must describe original shapes, materials, and proportions defined by this project.
+  - **Generative Prompt Ban:** External franchise titles and copyrighted screenshots/artwork must **NEVER** appear in text or image inputs passed to 3D or texture generation workflows.
 
 ---
 
 ## 2. Hardware Ceiling & Unity 6 URP Rendering Baseline (`D116`)
 
-1. **Locked Development & Target Hardware (`LOCKED` / `VERIFIED`):**
-   - **GPU Constraint:** NVIDIA GeForce RTX 3050 Laptop with **`4096 MiB` Dedicated VRAM** (paired with Intel Core i7-12700H, 32 GiB RAM, and Intel Iris Xe iGPU for IDE/2D tool offload).
-   - **Initial Benchmark Target (`PROPOSAL` / `UNVERIFIED`):** `1920 x 1080` resolution, `60 FPS` (`~16.67 ms` frame budget), keeping total Dedicated VRAM below **`~3.5 GiB`** on Standalone Builds to preserve safety headroom.
-2. **Rendering Pipeline Status (`CF-01` Resolution):**
-   - **Engine & Pipeline (`LOCKED` / `VERIFIED`):** Unity `6000.0.74f1`, Universal Render Pipeline (`URP 17.0.4`), Linear Color Space, native Unity 6 **RenderGraph** (`Compatibility Mode = OFF`). Unreal Engine 5 and Unity HDRP are prohibited.
-   - **Detailed URP Graphics Settings (`OWNER_APPROVED` / `UNVERIFIED`):** Forward+ Rendering, HDR, Depth Texture, Opaque Texture, SSAO, Neutral Tonemapping, Bloom, and current `2048` shadow/cookie atlases in `PC_RPAsset.asset` must be empirically profiled in the Benchmark Scene and tuned if VRAM or GPU frame time exceeds budget.
-3. **Texture, Material & Reuse Discipline (`D118`):**
-   - **Resolution Caps:** Maximum working local texture resolution is **`2048 x 2048`**; prioritize **`512 x 512`** or **`1024 x 1024`** for modular trims, props, foliage, and VFX masks. Enable compression, mipmaps, and streaming where appropriate.
-   - **Color vs. Data Separation:** Tag `BaseColor` and `Emission` as **sRGB**; tag `Normal` (**OpenGL `+Y`** convention), `Roughness/Smoothness`, `Metallic`, `AmbientOcclusion`, `Flowmap`, and `PackedMask` textures as **Linear**. Never assume URP Lit uses HDRP's `MaskMap` layout; custom channel packing (`R = Metallic`, `G = Ambient Occlusion`, `B = Detail/Mask`, `A = Smoothness`) is permitted only when paired with a verified URP HLSL/ShaderGraph template reading those exact channels.
-   - **Modular Reuse (`D118`):** Prioritize trim sheets, shared stylized master materials, modular architectural kits, and retargetable animations so visual richness scales without linear VRAM growth.
+1. **Target Hardware Ceiling (`LOCKED` / `VERIFIED`):**
+   - **GPU Baseline:** NVIDIA GeForce RTX 3050 Laptop (`4096 MiB` Dedicated VRAM, paired with 14-core CPU and `32 GiB` system RAM).
+   - **Runtime Target:** `1920 x 1080` resolution at `>= 60 FPS` (`<= 16.67 ms` frame budget), holding total Dedicated VRAM below **`3.5 GiB`** on Standalone Builds.
+2. **Rendering Pipeline & Stylized Shader Architecture:**
+   - **Engine & Pipeline (`LOCKED` / `VERIFIED`):** Unity `6000.0.74f1`, Universal Render Pipeline (`URP 17.0.4`), Linear Color Space, Forward+, native Unity 6 **RenderGraph** (`Compatibility Mode = OFF`).
+   - **SRP Batcher Discipline:** All production stylized shaders (`CharacterToon`, `WorldStylized`, `FoliageWind`, `ArcaneVFX`) must maintain identical `UnityPerMaterial` constant-buffer layouts across passes (`SRP Batcher` compatible) and strip cleanly on headless Dedicated Server builds.
+3. **Texture, Material & Modular Reuse Discipline (`D118`):**
+   - **Resolution Caps:** Maximum working texture resolution is **`2048 x 2048`** (Power-of-Two); prioritize **`512 x 512`** or **`1024 x 1024`** for modular trims, props, foliage, and VFX masks.
+   - **Color vs. Data Separation:** Tag `BaseColor` and `Emission` as **sRGB**; tag `Normal` (**OpenGL `+Y`** convention), `Roughness/Smoothness`, `Metallic`, `AmbientOcclusion`, `Flowmap`, and `PackedMask` (`R=Metallic, G=AO, B=Detail/Mask, A=Smoothness`) as **Linear**.
+   - **Modular Reuse (`D118`):** Prioritize trim sheets, shared stylized master shaders, modular architectural kits, and retargetable animations so visual richness scales without linear VRAM growth.
 
 ---
 
-## 3. Multi-MCP Production Pipeline, AI Quarantine & Licensing (`D117`, `D120`, `D121`)
+## 3. Character Construction, Modular NPC Diversity & Licensing (`D104`, `D117`–`D121`)
 
-- **DCC & Toolchain Foundation:** Blender `4.5.4 LTS` (`LOCKED` to 4.5 LTS branch) coordinated with the 4-server Multi-MCP Suite (`3d-qa-inspector-mcp`, `blender-antigravity-mcp`, `genai-3d-mcp`, `unity-antigravity-mcp` v2) plus optional CPU/iGPU-friendly 2D/procedural helpers (Krita, Material Maker, RenderDoc installed just-in-time). No heavy local generative AI models (`Hunyuan3D`, `TRELLIS`, `Flux`) may be installed locally.
-- **Cloud GenAI Quarantine (`D120`):** Cloud 3D/texture generation (`Tripo`, `Meshy`, `Rodin`, `Hunyuan3D Cloud`) requires prior Owner budget/provider approval. **Raw Cloud-generated meshes are strictly banned from Unity production `Assets/`.** Every AI-assisted source asset must pass: (1) Base Color delighting check (removing baked lighting/shadows), (2) clean retopology/UV unwrap in Blender `4.5 LTS`, (3) PBR/stylized material standardization, and (4) Inspector + Unity URP Visual QA.
-- **Provenance & Commercial License Ledger (`D121`):** Every external or AI-assisted asset must record `sourceProvider`, `license`, `commercialUseVerified`, attribution requirements, and revision hash in its asset metadata per [`Contracts/asset_contract.json`](asset_contract.json). Never assume AI outputs carry unrestricted commercial rights without verifying the provider tier's current terms.
-
----
-
-## 4. World-Identity Art Benchmark Scene & Visual QA Protocol (`D114`, §7.3)
-
-Before authoring mass production assets or locking numerical Art Bible budgets, `Phase 2A` must construct and evaluate one compact **World-Identity Art Benchmark Scene (Diorama)**:
-
-1. **Holistic World Representation (Profession-Neutral):**
-   - Must express the game's core world identity—an inviting lived-in community/architectural corner transitioning naturally into stylized fantasy nature—**without** defaulting to any single profession's workshop (such as a blacksmith forge).
-2. **Nine Mandatory Benchmark Components:**
-   - **(1) Character** (stylized proportions, face/hair/clothing shading at 3rd-person camera framing),
-   - **(2) Architectural Structure** (modular pre-industrial + subtle arcane lived-in building elements),
-   - **(3) Natural Environment** (stylized terrain, foliage, rocks, sky/horizon),
-   - **(4) Equipment & Everyday/Adventure Tools**,
-   - **(5) Stylized Materials** (wood, stone, fabric, metal, foliage response),
-   - **(6) Consistent Lighting & Post-Processing** (Exposure, Neutral/ACES Tonemapping, subtle Bloom),
-   - **(7) Representative Visual Effects** (ambient arcane/environmental + action readability),
-   - **(8) Foundational Animation & Deformation**,
-   - **(9) Empirical Hardware & Production Metrics** (Standalone & Editor `1920x1080` FPS, CPU/GPU frame time, Dedicated VRAM `< 3.5 GiB`, Draw Calls, SetPass, Overdraw, asset creation hours, and kit reusability).
-3. **Closed-Loop Unity Visual QA & `[STOP-ART-REVIEW]`:**
-   - All final visual evidence (6-view Contact Sheets, Wireframes, UV Checkers, `>= 8`-frame VFX Filmstrips) must be verified inside **Unity 6 URP** under standardized Look-Development / Benchmark lighting, then presented to the Owner at **`[STOP-ART-REVIEW]`** to lock `v1.0` Art Bible budgets.
+1. **Multi-Part Humanoid Standard:**
+   - Stylized humanoid characters use clean **Multi-Part unwelded construction** (`Hair` / `Head + Ears + Separate 3D Eyeballs + Lip-Welded Interior Mouth Bag` / `Body + Open Collar`, sharing zero welded hair-to-skin or collar-to-neck boundary triangles) governed by **one unified root `LODGroup`**.
+   - Facial 3D BlendShapes (`Blink`, `Mouth_Smile`, `Mouth_Open`, `Mouth_Talk`) deform real 3D eyelids and lip-welded oral geometry with custom split normals preserved on import (`normalImportMode = Import`).
+2. **Modular NPC Diversity Blueprint (Zero Clone Syndrome Within `4096 MiB` VRAM):**
+   - Settlement and frontier populations achieve distinct silhouettes across **`4–5` reusable body archetypes** without exploding unique rig, shader, or texture memory:
+     1. **Youth / Agile Resident Archetype:** `VRoid` (`CC0` / first-party authored anime head, hair, and relaxed 5-finger hands).
+     2. **Muscular Craftsperson / Heavy Laborer Archetype:** `MPFB2` (`CC0` muscular somatic base retopologized and proportioned to match the stylized anime head-to-body ratio, e.g., `[Illustrative Example]` mason or smith build).
+     3. **Elder / Scholarly Mentor Archetype:** `MPFB2` (`CC0` aged posture and silhouette stylized for community warmth).
+     4. **Stout / Welcoming Townsfolk Archetype:** `MPFB2` (`CC0` broad, approachable town resident silhouette, e.g., `[Illustrative Example]` innkeeper or merchant build).
+     5. **Modular Outer Garments, Hair & Palette Variations:** Open-weight `MIT` 3D generation (`microsoft/TRELLIS.2-4B`, used strictly for **outer garments, tunics, aprons, cloaks, and props only**—never raw heads or hands) delighted, retopologized, and UV-standardized in Blender `4.5 LTS`, combined with interchangeable hair/headgear modules and ramp-palette variations rendered through the **unified `CharacterToon` URP shader**.
+3. **AI Quarantine & Worldwide Commercial License Purity (`D104`, `D120`, `D121`):**
+   - Raw AI-generated meshes are **strictly prohibited** in runtime `Assets/`. Every AI-assisted garment or prop must pass Base Color delighting, Blender `4.5 LTS` retopology/UV cleanup, material standardization, and Unity URP Visual QA.
+   - Models carrying territorial commercial restrictions (including `Hunyuan3D-2.1` EU/UK/South Korea exclusions) or unapproved attribution encumbrances are banned. Every asset records `sourceProvider`, `license`, `commercialUseVerified`, and SHA-256 hashes per [`Contracts/asset_contract.json`](asset_contract.json).
 
 ---
 
-## 5. Pending Parameters (`UNVERIFIED` Until Benchmark Sign-Off)
+## 4. Vertical Slice Look-Development & `[STOP-ART-REVIEW]` Protocol (`D114`)
 
-| Parameter Group | Current Status | Unlock Condition |
+1. **Holistic Profession-Neutral World Showcase:**
+   - The Vertical Slice Look-Development scene (`VerticalSlice_LookDev.unity`) pairs a warm, lived-in **Settlement Hub** (modular timber/plaster/stone architecture, contract board, neutral artisan workbench, warm arcane lantern lighting) with an adjacent **Frontier Clearing** (stylized terrain, wind-animated foliage, harvestable resource node, arcane sentinel, and 3rd-person action readability).
+2. **Mandatory Closed-Loop Unity URP Visual Evidence:**
+   - All final visual sign-off artifacts—6-view Contact Sheets, Wireframes, UV Checkers, close-up & 3rd-person hero portraits, `4`-BlendShape expression strips, and `>= 8`-frame chronological Combat/Gathering/Crafting VFX Filmstrips (`Anticipation`, `ActiveOrImpact`, `Recovery`)—are verified inside **Unity `6000.0.74f1` URP Linear** lighting and reviewed at **`[STOP-ART-REVIEW]`** to lock `Art Bible v1.0` and enforce **`Art Freeze`**.
+
+---
+
+## 5. Verification Ledger Toward `Art Bible v1.0`
+
+| Parameter Group | Current Status | `v1.0` Lock Condition |
 |---|---|---|
-| Blender `4.5.4 LTS` -> Unity `6000.0.74f1` URP `17.0.4` RenderGraph/SRP Batcher Pipeline & Baseline Diorama RTX 3050 Profiling (`144.0 FPS`, `2.78 ms` GPU, `0.146 GiB` VRAM) | `VERIFIED` *(Technical Pipeline Only — Phase 2A)* | Proven on untouched `PC_RPAsset.asset` (`1920x1080` Standalone); re-profile automatically as hero/environment art complexity scales in Phase 3–4. |
-| Character, Prop, Architecture & VFX Production Polycount / LOD Budgets | `UNVERIFIED` *(Art Lock Deferred to Phase 3–4)* | Finalized after hero/environment visual elevation (GenAI/sculpt/texture pipeline) + Owner `[STOP-ART-REVIEW]` for `v1.0`. |
-| Hero Character Visual Quality, Facial/Anatomy Proportions & Silhouette Ratios | `UNVERIFIED` *(Art Lock Deferred to Phase 3–4)* | Elevated in Phase 3–4 production quality pass + `[STOP-ART-REVIEW]`. |
-| Master Color Palette, Value Ranges & Final Stylized Shader Spec | `UNVERIFIED` *(Art Lock Deferred to Phase 3–4)* | Final Look-Development pass in Phase 3–4 + `[STOP-ART-REVIEW]`. |
-| Production-Density URP Shadow Atlas, Cascade & SSAO Cost on RTX 3050 | `UNVERIFIED` *(Baseline Diorama Verified; Full-Scene Pending)* | Re-profiled on Phase 4 Vertical Slice Standalone Build (`D116`). |
+| Blender `4.5.4 LTS` -> Unity `6000.0.74f1` URP `17.0.4` RenderGraph & SRP Batcher Pipeline | `VERIFIED` | Verified in Phase 2A Standalone baseline (`144.0 FPS`, `0.146 GiB` VRAM) and Phase 4 Look-Dev (`4/4` shaders `SRP Batcher == 0`). |
+| Vertical Slice Hero (`Rev 6.1.0`), 16-Asset Kit, Stylized Toon Shaders & Trajectory VFX | `GATE_1_PASS` / `GATE_2_PENDING` | Blind Independent Gate 2 Audit + Owner `[STOP-ART-REVIEW]` -> locks `Art Bible v1.0` & **`Art Freeze`**. |
+| Character, Modular NPC, Prop, Architecture & VFX Final `v1.0` Polycount / Palette / LOD Locks | `UNVERIFIED` | Locked upon Owner `[STOP-ART-REVIEW]` approval of the Phase 4 Vertical Slice Look-Dev showcase. |
+| Full Vertical Slice Standalone RTX 3050 `1920x1080` URP Shadow/SSAO/VRAM Budget (`< 3.5 GiB`) | `UNVERIFIED` | Final Standalone Client + Online Vertical Slice profiling in `P4-05` / `P4-QA` (`D116`). |

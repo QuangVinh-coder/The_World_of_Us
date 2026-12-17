@@ -1,9 +1,11 @@
 # =============================================================================
 # Unified Workspace & Unity Project .gitignore
 # Root: D:/GameProject/3D_Project/GameProject3D
-# Tracks: Assets/ (with .meta), Packages/, ProjectSettings/, Contracts/,
-#         ArtSource/, QA_Artifacts/, Server/, Tools/, AGENTS.md
-# Local-Only (Ignored): /.agents/, /docs/ (OWNER_LOCKED Policy 6B)
+# Tracks: Assets/ (with .meta), Packages/, ProjectSettings/, Contracts/ (art_bible.md
+#         & asset_contract.json), Server/, Tools/, .githooks/, .gitattributes
+# Local-Only (Ignored, OWNER_LOCKED Policy 6C): /.agents/, /docs/, /AGENTS.md,
+#         /QA_Artifacts/, /ArtSource/, /Contracts/mcp_suite_lock.json,
+#         /Contracts/mcp_config.template.json
 # =============================================================================
 
 # --- Unity Generated & Local State Directories (Root-Anchored) ---
@@ -21,11 +23,22 @@
 /[Aa]ssets/StreamingAssets/aa.meta
 /[Aa]ssets/StreamingAssets/aa/*
 
-# --- Local-Only Multi-Agent Governance, MCP Config & Project Docs (OWNER_LOCKED 6B) ---
+# --- Local-Only Multi-Agent Governance, DCC Sources, QA & MCP Configs (OWNER_LOCKED Policy 6C) ---
+# Purpose: Keep internal multi-agent governance rules, design/plan docs, raw DCC source files,
+#          QA evidence bundles, and workstation MCP suite files strictly local on disk.
+# Rationale: Maintains a clean public-safe Unity/Server/Tools repository while preserving 100%
+#            of local-only engineering documentation and art source files untouched on disk.
+# Consequence of removing: Internal planning docs, multi-hundred-megabyte DCC/QA LFS binaries,
+#            or local MCP configuration templates would become eligible for Git staging.
 /.agents/
 /docs/
+/AGENTS.md
+/QA_Artifacts/
+/ArtSource/
+/Contracts/mcp_suite_lock.json
+/Contracts/mcp_config.template.json
 
-# --- Transient / Regenerable Scratch Buffers (Not Committed to Git LFS) ---
+# --- Transient / Regenerable Scratch Buffers (Subsumed Under Local-Only Directories) ---
 /ArtSource/_Scratch/
 /QA_Artifacts/_Scratch/
 
@@ -92,6 +105,7 @@ npm-debug.log*
 *.pfx
 secrets.json
 credentials.json
+kaggle.json
 *service-account*.json
 
 # --- OS & Scratch Temporary Files ---
